@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Portal — WMS</title>
+  <meta name="description" content="WMS Admin Portal — Full system control for the Warehouse Management System." />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="portal.css" />
+</head>
+<body class="portal-body">
+
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- ═══════════════════════════════════════
+     SIDEBAR
+════════════════════════════════════════ -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <a href="index.html" class="nav-logo">
+      <span class="logo-icon">📦</span>
+      <div class="logo-text">
+        <span class="logo-name">WMS</span>
+        <span class="logo-sub">Admin Portal</span>
+      </div>
+    </a>
+    <button class="sidebar-toggle" id="sidebarToggle" onclick="toggleSidebar()">☰</button>
+  </div>
+
+  <div class="sidebar-user" id="sidebarUser">
+    <div class="su-avatar">👑</div>
+    <div class="su-info">
+      <div class="su-name" id="suName">Administrator</div>
+      <div class="su-role"><span class="badge badge-danger">Admin</span></div>
+    </div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <div class="nav-section-label">Main</div>
+    <a href="#" class="nav-item active" data-page="dashboard" onclick="showPage('dashboard',this)">
+      <span class="nav-icon">📊</span><span class="nav-label">Dashboard</span>
+    </a>
+    <div class="nav-section-label">Management</div>
+    <a href="#" class="nav-item" data-page="users" onclick="showPage('users',this)">
+      <span class="nav-icon">👥</span><span class="nav-label">Users</span>
+    </a>
+    <a href="#" class="nav-item" data-page="products" onclick="showPage('products',this)">
+      <span class="nav-icon">📦</span><span class="nav-label">Products</span>
+    </a>
+    <a href="#" class="nav-item" data-page="inventory" onclick="showPage('inventory',this)">
+      <span class="nav-icon">🏭</span><span class="nav-label">Inventory</span>
+    </a>
+    <a href="#" class="nav-item" data-page="orders" onclick="showPage('orders',this)">
+      <span class="nav-icon">🛒</span><span class="nav-label">Orders</span>
+    </a>
+    <div class="nav-section-label">Analytics</div>
+    <a href="#" class="nav-item" data-page="reports" onclick="showPage('reports',this)">
+      <span class="nav-icon">📈</span><span class="nav-label">Reports</span>
+    </a>
+    <div class="nav-section-label">Account</div>
+    <a href="#" class="nav-item nav-item-danger" onclick="handleLogout()">
+      <span class="nav-icon">🚪</span><span class="nav-label">Logout</span>
+    </a>
+  </nav>
+</aside>
+
+<!-- ═══════════════════════════════════════
+     MAIN CONTENT
+════════════════════════════════════════ -->
+<main class="portal-main" id="portalMain">
+
+  <!-- Top Bar -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="mobile-menu-btn" onclick="toggleSidebar()">☰</button>
+      <div class="page-breadcrumb">
+        <span id="pageTitle">Dashboard</span>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <div class="topbar-alert hidden" id="topbarAlert">
+        <span>⚠️</span><span id="alertText">0 low stock alerts</span>
+      </div>
+      <div class="topbar-time" id="topbarTime"></div>
+      <div class="topbar-user">
+        <span class="tu-name" id="tuName">Admin</span>
+        <div class="tu-avatar">👑</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ─── PAGES ─────────────────────────────────── -->
+
+  <!-- DASHBOARD PAGE -->
+  <div class="page active" id="page-dashboard">
+    <div class="page-header">
+      <div>
+        <h2 class="page-title">Dashboard Overview</h2>
+        <p class="page-subtitle">Real-time warehouse analytics & system status</p>
+      </div>
+      <div class="page-actions">
+        <button class="btn btn-outline btn-sm" onclick="refreshDashboard()">🔄 Refresh</button>
+        <button class="btn btn-primary btn-sm" onclick="showPage('reports',null)">📈 Reports</button>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-grid" id="dashStats"></div>
+
+    <!-- Charts Row -->
+    <div class="dashboard-grid mt-4">
+      <!-- Low Stock Alerts -->
+      <div class="dash-card glass-card" id="lowStockCard">
+        <div class="section-header">
+          <span class="section-title"><span class="icon">⚠️</span> Low Stock Alerts</span>
+          <button class="btn btn-warning btn-sm" onclick="showPage('inventory',null)">View All</button>
+        </div>
+        <div id="lowStockList"></div>
+      </div>
+
+      <!-- Recent Orders -->
+      <div class="dash-card glass-card" id="recentOrdersCard">
+        <div class="section-header">
+          <span class="section-title"><span class="icon">🛒</span> Recent Orders</span>
+          <button class="btn btn-outline btn-sm" onclick="showPage('orders',null)">View All</button>
+        </div>
+        <div id="recentOrdersList"></div>
+      </div>
+    </div>
+
+    <!-- Category Chart -->
+    <div class="glass-card mt-4 p-4" id="categoryChartCard">
+      <div class="section-header">
+        <span class="section-title"><span class="icon">📊</span> Stock by Category</span>
+      </div>
+      <div id="categoryChart"></div>
+    </div>
+  </div>
+
+  <!-- USERS PAGE -->
+  <div class="page" id="page-users">
+    <div class="page-header">
+      <div>
+        <h2 class="page-title">User Management</h2>
+        <p class="page-subtitle">Manage system users and their access roles</p>
+      </div>
+      <div class="page-actions">
+        <button class="btn btn-primary" onclick="openUserModal()">➕ Add User</button>
+      </div>
+    </div>
+    <div class="glass-card p-0">
+      <div class="table-toolbar">
+        <div class="search-bar">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="userSearch" placeholder="Search users…" oninput="renderUsersTable()" />
+        </div>
+        <select class="form-control" style="width:auto" id="roleFilter" onchange="renderUsersTable()">
+          <option value="">All Roles</option>
+          <option value="admin">Admin</option>
+          <option value="manager">Manager</option>
+          <option value="staff">Staff</option>
+        </select>
+      </div>
+      <div class="table-wrapper">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>User ID</th><th>Full Name</th><th>Username</th>
+              <th>Role</th><th>Email</th><th>Status</th>
+              <th>Created</th><th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="usersTableBody"></tbody>
+        </table>
+      </div>
+      <div class="table-footer" id="userCount"></div>
+    </div>
+  </div>
+
+  <!-- PRODUCTS PAGE -->
+  <div class="page" id="page-products">
+    <div class="page-header">
+      <div>
+        <h2 class="page-title">Product Management</h2>
+        <p class="page-subtitle">Add, edit, and manage warehouse products</p>
+      </div>
+      <div class="page-actions">
+        <button class="btn btn-primary" onclick="openProductModal()">➕ Add Product</button>
+      </div>
+    </div>
+    <div class="glass-card p-0">
+      <div class="table-toolbar">
+        <div class="search-bar">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="productSearch" placeholder="Search by name, ID, category…" oninput="renderProductsTable()" />
+        </div>
+        <select class="form-control" style="width:auto" id="categoryFilter" onchange="renderProductsTable()">
+          <option value="">All Categories</option>
+        </select>
+        <select class="form-control" style="width:auto" id="stockFilter" onchange="renderProductsTable()">
+          <option value="">All Stock</option>
+          <option value="low">Low Stock Only</option>
+          <option value="ok">OK Stock Only</option>
+        </select>
+      </div>
+      <div class="table-wrapper">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Product ID</th><th>Name</th><th>Category</th>
+              <th>Stock Qty</th><th>Min Stock</th><th>Price</th>
+              <th>Status</th><th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="productsTableBody"></tbody>
+        </table>
+      </div>
+      <div class="table-footer" id="productCount"></div>
+    </div>
+  </div>
+
+  <!-- INVENTORY PAGE -->
+  <div class="page" id="page-inventory">
+    <div class="page-header">
+      <div>
+        <h2 class="page-title">Inventory Management</h2>
+        <p class="page-subtitle">Real-time stock levels and warehouse inventory</p>
+      </div>
+      <div class="page-actions">
+        <span class="badge badge-danger" id="invLowBadge"></span>
+      </div>
+    </div>
+    <div class="stats-grid" id="invStats" style="margin-bottom:1.5rem"></div>
+    <div class="glass-card p-0">
+      <div class="table-toolbar">
+        <div class="search-bar">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="invSearch" placeholder="Search inventory…" oninput="renderInventoryTable()" />
+        </div>
+        <select class="form-control" style="width:auto" id="invStatusFilter" onchange="renderInventoryTable()">
+          <option value="">All Status</option>
+          <option value="low">Low Stock</option>
+          <option value="ok">Sufficient</option>
+        </select>
+      </div>
+      <div class="table-wrapper">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Product ID</th><th>Product Name</th><th>Category</th>
+              <th>Current Stock</th><th>Min Level</th>
+              <th>Stock Bar</th><th>Status</th><th>Last Updated</th>
+            </tr>
+          </thead>
+          <tbody id="inventoryTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ORDERS PAGE -->
+  <div class="page" id="page-orders">
+    <div class="page-header">
+      <div>
+        <h2 class="page-title">Order Management</h2>
+        <p class="page-subtitle">View and manage all warehouse orders</p>
+      </div>
+      <div class="page-actions">
+        <button class="btn btn-primary" onclick="openOrderModal()">➕ Create Order</button>
+      </div>
+    </div>
+    <div class="stats-grid" id="orderStats" style="margin-bottom:1.5rem"></div>
+    <div class="glass-card p-0">
+      <div class="table-toolbar">
+        <div class="search-bar">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="orderSearch" placeholder="Search orders…" oninput="renderOrdersTable()" />
+        </div>
+        <select class="form-control" style="width:auto" id="orderStatusFilter" onchange="renderOrdersTable()">
+          <option value="">All Status</option>
+          <option value="Pending">Pending</option>
+          <option value="Processing">Processing</option>
+          <option value="Completed">Completed</option>
+          <option value="Cancelled">Cancelled</option>
+        </select>
+      </div>
+      <div class="table-wrapper">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Order ID</th><th>Product</th><th>Qty</th>
+              <th>Status</th><th>Created By</th><th>Date</th>
+              <th>Note</th><th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="ordersTableBody"></tbody>
+        </table>
+      </div>
+      <div class="table-footer" id="orderCount"></div>
+    </div>
+  </div>
+
+  <!-- REPORTS PAGE -->
+  <div class="page" id="page-reports">
+    <div class="page-header">
+      <div>
+        <h2 class="page-title">Reports & Analytics</h2>
+        <p class="page-subtitle">Generate and view warehouse reports</p>
+      </div>
+    </div>
+    <div class="reports-gen-grid">
+      <div class="glass-card report-gen-card" onclick="generateReport('Inventory')">
+        <div class="rg-icon">📦</div>
+        <h4>Inventory Report</h4>
+        <p>Full stock levels, categories, low-stock summary</p>
+        <button class="btn btn-primary btn-sm mt-2">Generate</button>
+      </div>
+      <div class="glass-card report-gen-card" onclick="generateReport('Sales')">
+        <div class="rg-icon">🛒</div>
+        <h4>Sales / Orders Report</h4>
+        <p>Order history, completion rates, and status breakdown</p>
+        <button class="btn btn-primary btn-sm mt-2">Generate</button>
+      </div>
+      <div class="glass-card report-gen-card" onclick="generateReport('StockMovement')">
+        <div class="rg-icon">📊</div>
+        <h4>Stock Movement Report</h4>
+        <p>All stock-in and stock-out transaction records</p>
+        <button class="btn btn-primary btn-sm mt-2">Generate</button>
+      </div>
+    </div>
+    <div class="glass-card mt-4 p-4" id="reportOutput" style="display:none">
+      <div class="section-header">
+        <span class="section-title" id="reportTitle">Report</span>
+        <div style="display:flex;gap:0.5rem">
+          <button class="btn btn-outline btn-sm" onclick="printReport()">🖨️ Print</button>
+          <button class="btn btn-outline btn-sm" onclick="document.getElementById('reportOutput').style.display='none'">✕ Close</button>
+        </div>
+      </div>
+      <div id="reportContent"></div>
+    </div>
+    <div class="glass-card mt-4 p-4">
+      <div class="section-header">
+        <span class="section-title"><span class="icon">📋</span> Report History</span>
+      </div>
+      <div id="reportHistory"></div>
+    </div>
+  </div>
+
+</main>
+
+<!-- ═══════════════════════════════════════
+     MODALS
+════════════════════════════════════════ -->
+
+<!-- User Modal -->
+<div class="modal-overlay" id="userModal">
+  <div class="modal">
+    <div class="modal-header">
+      <span class="modal-title" id="userModalTitle">Add User</span>
+      <button class="modal-close" onclick="closeModal('userModal')">✕</button>
+    </div>
+    <form id="userForm" onsubmit="saveUser(event)">
+      <input type="hidden" id="uUserId" />
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+        <div class="form-group">
+          <label class="form-label">Full Name *</label>
+          <input type="text" id="uFullName" class="form-control" placeholder="Full name" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Username *</label>
+          <input type="text" id="uUsername" class="form-control" placeholder="username" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password *</label>
+          <input type="password" id="uPassword" class="form-control" placeholder="Password" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Role *</label>
+          <select id="uRole" class="form-control" required>
+            <option value="">Select role</option>
+            <option value="admin">Admin</option>
+            <option value="manager">Manager</option>
+            <option value="staff">Staff</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email</label>
+          <input type="email" id="uEmail" class="form-control" placeholder="email@wms.com" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Phone</label>
+          <input type="text" id="uPhone" class="form-control" placeholder="03XX-XXXXXXX" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Status</label>
+        <select id="uStatus" class="form-control">
+          <option value="active">Active</option>
+          <option value="inactive">Inactive</option>
+        </select>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" onclick="closeModal('userModal')">Cancel</button>
+        <button type="submit" class="btn btn-primary">💾 Save User</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Product Modal -->
+<div class="modal-overlay" id="productModal">
+  <div class="modal">
+    <div class="modal-header">
+      <span class="modal-title" id="productModalTitle">Add Product</span>
+      <button class="modal-close" onclick="closeModal('productModal')">✕</button>
+    </div>
+    <form id="productForm" onsubmit="saveProduct(event)">
+      <input type="hidden" id="pProductId" />
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+        <div class="form-group">
+          <label class="form-label">Product ID</label>
+          <input type="text" id="pId" class="form-control" placeholder="Auto-generated" readonly style="opacity:0.6" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Product Name *</label>
+          <input type="text" id="pName" class="form-control" placeholder="Product name" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Category *</label>
+          <input type="text" id="pCategory" class="form-control" placeholder="e.g. Grains" required list="categoryList" />
+          <datalist id="categoryList"></datalist>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Price (PKR) *</label>
+          <input type="number" id="pPrice" class="form-control" placeholder="0" min="0" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Quantity *</label>
+          <input type="number" id="pQuantity" class="form-control" placeholder="0" min="0" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Min Stock Level *</label>
+          <input type="number" id="pMinStock" class="form-control" placeholder="50" min="0" required />
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" onclick="closeModal('productModal')">Cancel</button>
+        <button type="submit" class="btn btn-primary">💾 Save Product</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Order Modal -->
+<div class="modal-overlay" id="orderModal">
+  <div class="modal">
+    <div class="modal-header">
+      <span class="modal-title" id="orderModalTitle">Create Order</span>
+      <button class="modal-close" onclick="closeModal('orderModal')">✕</button>
+    </div>
+    <form id="orderForm" onsubmit="saveOrder(event)">
+      <input type="hidden" id="oOrderId" />
+      <div class="form-group">
+        <label class="form-label">Product *</label>
+        <select id="oProductId" class="form-control" required onchange="updateAvailableStock()">
+          <option value="">Select product…</option>
+        </select>
+      </div>
+      <div class="available-stock-info hidden" id="stockInfo">
+        Available Stock: <strong id="availStock">—</strong>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+        <div class="form-group">
+          <label class="form-label">Quantity *</label>
+          <input type="number" id="oQuantity" class="form-control" placeholder="0" min="1" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Status</label>
+          <select id="oStatus" class="form-control">
+            <option value="Pending">Pending</option>
+            <option value="Processing">Processing</option>
+            <option value="Completed">Completed</option>
+            <option value="Cancelled">Cancelled</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Note</label>
+        <textarea id="oNote" class="form-control" rows="2" placeholder="Optional note…"></textarea>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" onclick="closeModal('orderModal')">Cancel</button>
+        <button type="submit" class="btn btn-primary">💾 Save Order</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="auth.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

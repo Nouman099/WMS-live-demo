@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manager Portal — WMS</title>
+  <meta name="description" content="WMS Manager Portal — Monitor inventory, manage orders and view reports." />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="portal.css" />
+</head>
+<body class="portal-body">
+
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- ═══════════════════════════════════════
+     SIDEBAR
+════════════════════════════════════════ -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <a href="index.html" class="nav-logo">
+      <span class="logo-icon">📦</span>
+      <div class="logo-text">
+        <span class="logo-name">WMS</span>
+        <span class="logo-sub">Manager Portal</span>
+      </div>
+    </a>
+    <button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+  </div>
+  <div class="sidebar-user" id="sidebarUser">
+    <div class="su-avatar">📋</div>
+    <div class="su-info">
+      <div class="su-name" id="suName">Manager</div>
+      <div class="su-role"><span class="badge badge-warning">Manager</span></div>
+    </div>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="nav-section-label">Main</div>
+    <a href="#" class="nav-item active" data-page="dashboard" onclick="showPage('dashboard',this)">
+      <span class="nav-icon">📊</span><span class="nav-label">Dashboard</span>
+    </a>
+    <div class="nav-section-label">Operations</div>
+    <a href="#" class="nav-item" data-page="inventory" onclick="showPage('inventory',this)">
+      <span class="nav-icon">🏭</span><span class="nav-label">Inventory</span>
+    </a>
+    <a href="#" class="nav-item" data-page="orders" onclick="showPage('orders',this)">
+      <span class="nav-icon">🛒</span><span class="nav-label">Orders</span>
+    </a>
+    <div class="nav-section-label">Analytics</div>
+    <a href="#" class="nav-item" data-page="reports" onclick="showPage('reports',this)">
+      <span class="nav-icon">📈</span><span class="nav-label">Reports</span>
+    </a>
+    <div class="nav-section-label">Account</div>
+    <a href="#" class="nav-item nav-item-danger" onclick="handleLogout()">
+      <span class="nav-icon">🚪</span><span class="nav-label">Logout</span>
+    </a>
+  </nav>
+</aside>
+
+<!-- ═══════════════════════════════════════
+     MAIN
+════════════════════════════════════════ -->
+<main class="portal-main" id="portalMain">
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="mobile-menu-btn" onclick="toggleSidebar()">☰</button>
+      <div class="page-breadcrumb" id="pageTitle">Dashboard</div>
+    </div>
+    <div class="topbar-right">
+      <div class="topbar-alert hidden" id="topbarAlert">
+        <span>⚠️</span><span id="alertText">Low stock alerts</span>
+      </div>
+      <div class="topbar-time" id="topbarTime"></div>
+      <div class="topbar-user">
+        <span class="tu-name" id="tuName">Manager</span>
+        <div class="tu-avatar">📋</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- DASHBOARD -->
+  <div class="page active" id="page-dashboard">
+    <div class="page-header">
+      <div>
+        <h2 class="page-title">Manager Dashboard</h2>
+        <p class="page-subtitle">Inventory overview and order management</p>
+      </div>
+      <div class="page-actions">
+        <button class="btn btn-outline btn-sm" onclick="loadDashboard()">🔄 Refresh</button>
+        <button class="btn btn-primary btn-sm" onclick="showPage('orders',null);openOrderModal()">➕ New Order</button>
+      </div>
+    </div>
+    <div class="stats-grid" id="dashStats"></div>
+    <div class="dashboard-grid mt-4">
+      <div class="dash-card glass-card">
+        <div class="section-header">
+          <span class="section-title"><span class="icon">⚠️</span> Low Stock Alerts</span>
+          <button class="btn btn-warning btn-sm" onclick="showPage('inventory',null)">View Inventory</button>
+        </div>
+        <div id="lowStockList"></div>
+      </div>
+      <div class="dash-card glass-card">
+        <div class="section-header">
+          <span class="section-title"><span class="icon">🛒</span> Pending Orders</span>
+          <button class="btn btn-outline btn-sm" onclick="showPage('orders',null)">View All</button>
+        </div>
+        <div id="pendingOrdersList"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INVENTORY PAGE -->
+  <div class="page" id="page-inventory">
+    <div class="page-header">
+      <div>
+        <h2 class="page-title">Inventory Overview</h2>
+        <p class="page-subtitle">Monitor real-time stock levels across all products</p>
+      </div>
+      <div class="page-actions">
+        <span class="badge badge-danger" id="invLowBadge"></span>
+      </div>
+    </div>
+    <div class="stats-grid" id="invStats" style="margin-bottom:1.5rem"></div>
+    <div class="glass-card p-0">
+      <div class="table-toolbar">
+        <div class="search-bar">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="invSearch" placeholder="Search inventory…" oninput="renderInventoryTable()" />
+        </div>
+        <select class="form-control" style="width:auto" id="invCatFilter" onchange="renderInventoryTable()">
+          <option value="">All Categories</option>
+        </select>
+        <select class="form-control" style="width:auto" id="invStatusFilter" onchange="renderInventoryTable()">
+          <option value="">All Status</option>
+          <option value="low">Low Stock</option>
+          <option value="ok">Sufficient</option>
+        </select>
+      </div>
+      <div class="table-wrapper">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Product ID</th><th>Name</th><th>Category</th>
+              <th>Current Stock</th><th>Min Level</th>
+              <th>Stock Level</th><th>Price</th><th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="inventoryTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ORDERS PAGE -->
+  <div class="page" id="page-orders">
+    <div class="page-header">
+      <div>
+        <h2 class="page-title">Order Management</h2>
+        <p class="page-subtitle">Create and manage warehouse orders</p>
+      </div>
+      <div class="page-actions">
+        <button class="btn btn-primary" onclick="openOrderModal()">➕ Create Order</button>
+      </div>
+    </div>
+    <div class="stats-grid" id="orderStats" style="margin-bottom:1.5rem"></div>
+    <div class="glass-card p-0">
+      <div class="table-toolbar">
+        <div class="search-bar">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="orderSearch" placeholder="Search orders…" oninput="renderOrdersTable()" />
+        </div>
+        <select class="form-control" style="width:auto" id="orderStatusFilter" onchange="renderOrdersTable()">
+          <option value="">All Status</option>
+          <option value="Pending">Pending</option>
+          <option value="Processing">Processing</option>
+          <option value="Completed">Completed</option>
+          <option value="Cancelled">Cancelled</option>
+        </select>
+      </div>
+      <div class="table-wrapper">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Order ID</th><th>Product</th><th>Qty</th>
+              <th>Status</th><th>Created At</th><th>Note</th><th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="ordersTableBody"></tbody>
+        </table>
+      </div>
+      <div class="table-footer" id="orderCount"></div>
+    </div>
+  </div>
+
+  <!-- REPORTS PAGE -->
+  <div class="page" id="page-reports">
+    <div class="page-header">
+      <div>
+        <h2 class="page-title">Reports & Analytics</h2>
+        <p class="page-subtitle">Generate inventory and order reports</p>
+      </div>
+    </div>
+    <div class="reports-gen-grid">
+      <div class="glass-card report-gen-card" onclick="generateReport('Inventory')">
+        <div class="rg-icon">📦</div>
+        <h4>Inventory Report</h4>
+        <p>Full stock levels and category summary</p>
+        <button class="btn btn-primary btn-sm mt-2">Generate</button>
+      </div>
+      <div class="glass-card report-gen-card" onclick="generateReport('Sales')">
+        <div class="rg-icon">🛒</div>
+        <h4>Orders Report</h4>
+        <p>Order history and status breakdown</p>
+        <button class="btn btn-primary btn-sm mt-2">Generate</button>
+      </div>
+      <div class="glass-card report-gen-card" onclick="generateReport('StockMovement')">
+        <div class="rg-icon">📊</div>
+        <h4>Stock Movement</h4>
+        <p>All stock-in and stock-out transactions</p>
+        <button class="btn btn-primary btn-sm mt-2">Generate</button>
+      </div>
+    </div>
+    <div class="glass-card mt-4 p-4" id="reportOutput" style="display:none">
+      <div class="section-header">
+        <span class="section-title" id="reportTitle">Report</span>
+        <div style="display:flex;gap:0.5rem">
+          <button class="btn btn-outline btn-sm" onclick="window.print()">🖨️ Print</button>
+          <button class="btn btn-outline btn-sm" onclick="document.getElementById('reportOutput').style.display='none'">✕</button>
+        </div>
+      </div>
+      <div id="reportContent"></div>
+    </div>
+  </div>
+</main>
+
+<!-- ORDER MODAL -->
+<div class="modal-overlay" id="orderModal">
+  <div class="modal">
+    <div class="modal-header">
+      <span class="modal-title">Create Order</span>
+      <button class="modal-close" onclick="closeModal('orderModal')">✕</button>
+    </div>
+    <form id="orderForm" onsubmit="saveOrder(event)">
+      <div class="form-group">
+        <label class="form-label">Product *</label>
+        <select id="oProductId" class="form-control" required onchange="updateAvailableStock()">
+          <option value="">Select product…</option>
+        </select>
+      </div>
+      <div class="available-stock-info hidden" id="stockInfo">
+        Available Stock: <strong id="availStock">—</strong>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+        <div class="form-group">
+          <label class="form-label">Quantity *</label>
+          <input type="number" id="oQuantity" class="form-control" min="1" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Status</label>
+          <select id="oStatus" class="form-control">
+            <option value="Pending">Pending</option>
+            <option value="Processing">Processing</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Note</label>
+        <textarea id="oNote" class="form-control" rows="2" placeholder="Optional note…"></textarea>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" onclick="closeModal('orderModal')">Cancel</button>
+        <button type="submit" class="btn btn-primary">💾 Create Order</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="auth.js"></script>
+<script src="manager.js"></script>
+</body>
+</html>

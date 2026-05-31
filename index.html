@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WMS — Warehouse Management System | UET Lahore</title>
+  <meta name="description" content="A powerful Warehouse Management System built with real-time inventory tracking, role-based access control, stock management, and advanced reporting." />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="landing.css" />
+</head>
+<body>
+
+<!-- ─── Toast Container ─── -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- ─── Animated Background ─── -->
+<div class="bg-particles" id="bgParticles"></div>
+<div class="bg-grid"></div>
+
+<!-- ═══════════════════════════════════════
+     NAVIGATION
+════════════════════════════════════════ -->
+<nav class="navbar" id="navbar">
+  <div class="container">
+    <div class="nav-brand">
+      <a href="index.html" class="nav-logo">
+        <span class="logo-icon">📦</span>
+        <div class="logo-text">
+          <span class="logo-name">WMS</span>
+          <span class="logo-sub">Warehouse System</span>
+        </div>
+      </a>
+    </div>
+    <div class="nav-links" id="navLinks">
+      <a href="#features"  class="nav-link">Features</a>
+      <a href="#roles"     class="nav-link">User Roles</a>
+      <a href="#tech"      class="nav-link">Tech Stack</a>
+      <a href="#team"      class="nav-link">Team</a>
+    </div>
+    <div class="nav-actions">
+      <button class="btn btn-primary btn-sm" id="openLoginBtn" onclick="openLogin()">
+        <span>🔐</span> Login
+      </button>
+    </div>
+    <button class="hamburger" id="hamburger" onclick="toggleNav()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════
+     HERO SECTION
+════════════════════════════════════════ -->
+<section class="hero-section" id="home">
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-badge animate-in">
+        <span class="badge badge-primary">🎓 SE Project 4 — UET Lahore New Campus</span>
+      </div>
+      <h1 class="hero-title animate-in" style="animation-delay:0.1s">
+        Smart <span class="gradient-text">Warehouse</span><br/>Management System
+      </h1>
+      <p class="hero-desc animate-in" style="animation-delay:0.2s">
+        A full-featured WMS with real-time inventory tracking, role-based access control,
+        automated stock management, order processing, and comprehensive reporting — built for
+        modern warehousing operations.
+      </p>
+      <div class="hero-actions animate-in" style="animation-delay:0.3s">
+        <button class="btn btn-primary btn-lg" onclick="openLogin()">
+          <span>🚀</span> Access System
+        </button>
+        <a href="#features" class="btn btn-outline btn-lg">
+          <span>📋</span> Explore Features
+        </a>
+      </div>
+      <div class="hero-stats animate-in" style="animation-delay:0.4s">
+        <div class="hero-stat">
+          <span class="hero-stat-value">3</span>
+          <span class="hero-stat-label">User Roles</span>
+        </div>
+        <div class="hero-stat-divider"></div>
+        <div class="hero-stat">
+          <span class="hero-stat-value">8</span>
+          <span class="hero-stat-label">Core Modules</span>
+        </div>
+        <div class="hero-stat-divider"></div>
+        <div class="hero-stat">
+          <span class="hero-stat-value">100%</span>
+          <span class="hero-stat-label">Web-Based</span>
+        </div>
+        <div class="hero-stat-divider"></div>
+        <div class="hero-stat">
+          <span class="hero-stat-value">Real-time</span>
+          <span class="hero-stat-label">Tracking</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual animate-in" style="animation-delay:0.2s">
+      <div class="dashboard-preview">
+        <div class="preview-header">
+          <div class="preview-dots">
+            <span class="dot dot-red"></span>
+            <span class="dot dot-yellow"></span>
+            <span class="dot dot-green"></span>
+          </div>
+          <span class="preview-title">WMS Dashboard</span>
+        </div>
+        <div class="preview-stats">
+          <div class="preview-stat">
+            <div class="ps-icon" style="background:rgba(0,212,255,0.15)">📦</div>
+            <div>
+              <div class="ps-val">1,248</div>
+              <div class="ps-lbl">Products</div>
+            </div>
+          </div>
+          <div class="preview-stat">
+            <div class="ps-icon" style="background:rgba(16,185,129,0.15)">✅</div>
+            <div>
+              <div class="ps-val">98,400</div>
+              <div class="ps-lbl">Stock Units</div>
+            </div>
+          </div>
+          <div class="preview-stat">
+            <div class="ps-icon" style="background:rgba(245,158,11,0.15)">⚠️</div>
+            <div>
+              <div class="ps-val">12</div>
+              <div class="ps-lbl">Low Stock</div>
+            </div>
+          </div>
+          <div class="preview-stat">
+            <div class="ps-icon" style="background:rgba(124,58,237,0.15)">📋</div>
+            <div>
+              <div class="ps-val">34</div>
+              <div class="ps-lbl">Orders</div>
+            </div>
+          </div>
+        </div>
+        <div class="preview-chart">
+          <div class="chart-label">Stock Movement — Last 7 Days</div>
+          <div class="chart-bars">
+            <div class="chart-bar" style="--h:65%"><span>Mon</span></div>
+            <div class="chart-bar" style="--h:80%"><span>Tue</span></div>
+            <div class="chart-bar" style="--h:55%"><span>Wed</span></div>
+            <div class="chart-bar" style="--h:90%"><span>Thu</span></div>
+            <div class="chart-bar" style="--h:70%"><span>Fri</span></div>
+            <div class="chart-bar" style="--h:45%"><span>Sat</span></div>
+            <div class="chart-bar active" style="--h:85%"><span>Sun</span></div>
+          </div>
+        </div>
+        <div class="preview-table">
+          <div class="pt-row pt-head">
+            <span>Product</span><span>Stock</span><span>Status</span>
+          </div>
+          <div class="pt-row">
+            <span>Rice Bag 50kg</span><span>200</span>
+            <span class="badge badge-success">OK</span>
+          </div>
+          <div class="pt-row">
+            <span>Wheat Flour</span><span>45</span>
+            <span class="badge badge-warning">Low</span>
+          </div>
+          <div class="pt-row">
+            <span>Sugar 1kg</span><span>680</span>
+            <span class="badge badge-success">OK</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll-indicator">
+    <div class="scroll-dot"></div>
+    <span>Scroll to explore</span>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     FEATURES SECTION
+════════════════════════════════════════ -->
+<section class="features-section" id="features">
+  <div class="container">
+    <div class="section-intro text-center">
+      <span class="section-eyebrow">Functional Requirements</span>
+      <h2>Everything You Need to<br/><span class="gradient-text">Manage Your Warehouse</span></h2>
+      <p>8 core modules covering all warehouse operations — from user authentication to advanced reporting</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card glass-card">
+        <div class="feature-icon" style="background:rgba(0,212,255,0.12); color:var(--primary)">🔐</div>
+        <div class="feature-content">
+          <h4>Role-Based Login</h4>
+          <p>Secure authentication with Admin, Manager, and Staff access levels. Each role sees only what they need.</p>
+          <span class="badge badge-primary">FR-01</span>
+        </div>
+      </div>
+      <div class="feature-card glass-card">
+        <div class="feature-icon" style="background:rgba(16,185,129,0.12); color:var(--success)">📦</div>
+        <div class="feature-content">
+          <h4>Product Management</h4>
+          <p>Add, update, and delete products with unique IDs, categories, pricing, and minimum stock thresholds.</p>
+          <span class="badge badge-success">FR-02</span>
+        </div>
+      </div>
+      <div class="feature-card glass-card">
+        <div class="feature-icon" style="background:rgba(124,58,237,0.12); color:var(--accent-light)">📊</div>
+        <div class="feature-content">
+          <h4>Real-Time Inventory</h4>
+          <p>Live stock level tracking with automatic low-stock alerts when quantities fall below defined thresholds.</p>
+          <span class="badge badge-info">FR-03</span>
+        </div>
+      </div>
+      <div class="feature-card glass-card">
+        <div class="feature-icon" style="background:rgba(59,130,246,0.12); color:var(--info)">📥</div>
+        <div class="feature-content">
+          <h4>Stock-In Processing</h4>
+          <p>Record incoming goods with automatic inventory increase. Full transaction history maintained.</p>
+          <span class="badge badge-info">FR-04</span>
+        </div>
+      </div>
+      <div class="feature-card glass-card">
+        <div class="feature-icon" style="background:rgba(239,68,68,0.12); color:var(--danger)">📤</div>
+        <div class="feature-content">
+          <h4>Stock-Out Processing</h4>
+          <p>Dispatch goods with automatic inventory decrease. Prevents negative stock with business rule enforcement.</p>
+          <span class="badge badge-danger">FR-05</span>
+        </div>
+      </div>
+      <div class="feature-card glass-card">
+        <div class="feature-icon" style="background:rgba(245,158,11,0.12); color:var(--warning)">🛒</div>
+        <div class="feature-content">
+          <h4>Order Management</h4>
+          <p>Create, update, and track orders with status workflow. Orders blocked if insufficient stock available.</p>
+          <span class="badge badge-warning">FR-06</span>
+        </div>
+      </div>
+      <div class="feature-card glass-card">
+        <div class="feature-icon" style="background:rgba(0,212,255,0.12); color:var(--primary)">🔍</div>
+        <div class="feature-content">
+          <h4>Product Search</h4>
+          <p>Fast search by product ID or name with instant results. Find any item in the warehouse instantly.</p>
+          <span class="badge badge-primary">FR-07</span>
+        </div>
+      </div>
+      <div class="feature-card glass-card">
+        <div class="feature-icon" style="background:rgba(16,185,129,0.12); color:var(--success)">📈</div>
+        <div class="feature-content">
+          <h4>Reports & Analytics</h4>
+          <p>Generate inventory and sales reports. Export data and gain actionable insights from warehouse activity.</p>
+          <span class="badge badge-success">FR-08</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     USER ROLES SECTION
+════════════════════════════════════════ -->
+<section class="roles-section" id="roles">
+  <div class="container">
+    <div class="section-intro text-center">
+      <span class="section-eyebrow">Access Control</span>
+      <h2>Three Powerful <span class="gradient-text">User Roles</span></h2>
+      <p>Each role is tailored with specific permissions and a dedicated portal interface</p>
+    </div>
+    <div class="roles-grid">
+      <!-- Admin -->
+      <div class="role-card">
+        <div class="role-header admin-header">
+          <div class="role-avatar">👑</div>
+          <div>
+            <h3>Administrator</h3>
+            <span class="badge badge-danger">Full Access</span>
+          </div>
+        </div>
+        <ul class="role-perms">
+          <li><span class="perm-icon">✅</span> Manage all users (add/edit/delete)</li>
+          <li><span class="perm-icon">✅</span> Full product management</li>
+          <li><span class="perm-icon">✅</span> Complete inventory control</li>
+          <li><span class="perm-icon">✅</span> View & manage all orders</li>
+          <li><span class="perm-icon">✅</span> Generate all reports</li>
+          <li><span class="perm-icon">✅</span> System settings & configuration</li>
+        </ul>
+        <button class="btn btn-outline w-full mt-3" onclick="quickLogin('admin','admin123')">
+          🔑 Login as Admin
+        </button>
+      </div>
+      <!-- Manager -->
+      <div class="role-card role-card-featured">
+        <div class="role-badge-featured">Most Used</div>
+        <div class="role-header manager-header">
+          <div class="role-avatar">📋</div>
+          <div>
+            <h3>Manager</h3>
+            <span class="badge badge-warning">Operations Access</span>
+          </div>
+        </div>
+        <ul class="role-perms">
+          <li><span class="perm-icon">✅</span> Monitor inventory levels</li>
+          <li><span class="perm-icon">✅</span> Create & manage orders</li>
+          <li><span class="perm-icon">✅</span> Update order statuses</li>
+          <li><span class="perm-icon">✅</span> View analytics & reports</li>
+          <li><span class="perm-icon">✅</span> Inventory filtering & search</li>
+          <li><span class="perm-icon">❌</span> Cannot manage users</li>
+        </ul>
+        <button class="btn btn-primary w-full mt-3" onclick="quickLogin('manager','manager123')">
+          🔑 Login as Manager
+        </button>
+      </div>
+      <!-- Staff -->
+      <div class="role-card">
+        <div class="role-header staff-header">
+          <div class="role-avatar">🏭</div>
+          <div>
+            <h3>Staff</h3>
+            <span class="badge badge-info">Warehouse Access</span>
+          </div>
+        </div>
+        <ul class="role-perms">
+          <li><span class="perm-icon">✅</span> Record stock-in operations</li>
+          <li><span class="perm-icon">✅</span> Record stock-out operations</li>
+          <li><span class="perm-icon">✅</span> Add & update products</li>
+          <li><span class="perm-icon">✅</span> Search products</li>
+          <li><span class="perm-icon">❌</span> Cannot delete products</li>
+          <li><span class="perm-icon">❌</span> Cannot access reports</li>
+        </ul>
+        <button class="btn btn-outline w-full mt-3" onclick="quickLogin('staff','staff123')">
+          🔑 Login as Staff
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     BUSINESS RULES SECTION
+════════════════════════════════════════ -->
+<section class="rules-section">
+  <div class="container">
+    <div class="section-intro text-center">
+      <span class="section-eyebrow">Business Logic</span>
+      <h2>Built-in <span class="gradient-text">Business Rules</span></h2>
+      <p>9 enforced business rules ensure data integrity and operational compliance</p>
+    </div>
+    <div class="rules-grid">
+      <div class="rule-item">
+        <div class="rule-num">01</div>
+        <div class="rule-text">Each product must have a <strong>unique ID</strong></div>
+      </div>
+      <div class="rule-item">
+        <div class="rule-num">02</div>
+        <div class="rule-text">Stock quantity <strong>cannot be negative</strong></div>
+      </div>
+      <div class="rule-item">
+        <div class="rule-num">03</div>
+        <div class="rule-text">Inventory updated <strong>immediately</strong> after stock-in/out</div>
+      </div>
+      <div class="rule-item">
+        <div class="rule-num">04</div>
+        <div class="rule-text">Only <strong>Admin/Manager</strong> can delete products</div>
+      </div>
+      <div class="rule-item">
+        <div class="rule-num">05</div>
+        <div class="rule-text">Orders <strong>blocked</strong> if insufficient stock</div>
+      </div>
+      <div class="rule-item">
+        <div class="rule-num">06</div>
+        <div class="rule-text"><strong>Low stock alerts</strong> trigger automatically</div>
+      </div>
+      <div class="rule-item">
+        <div class="rule-num">07</div>
+        <div class="rule-text">Every transaction is <strong>logged & recorded</strong></div>
+      </div>
+      <div class="rule-item">
+        <div class="rule-num">08</div>
+        <div class="rule-text"><strong>Login required</strong> before accessing anything</div>
+      </div>
+      <div class="rule-item">
+        <div class="rule-num">09</div>
+        <div class="rule-text">Reports based on <strong>accurate, live data</strong></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     TECH STACK SECTION
+════════════════════════════════════════ -->
+<section class="tech-section" id="tech">
+  <div class="container">
+    <div class="section-intro text-center">
+      <span class="section-eyebrow">Technology</span>
+      <h2>Built With <span class="gradient-text">Modern Tech</span></h2>
+      <p>A robust stack ensuring performance, reliability, and scalability</p>
+    </div>
+    <div class="tech-grid">
+      <div class="tech-card glass-card">
+        <div class="tech-icon">🌐</div>
+        <div class="tech-name">HTML5</div>
+        <div class="tech-role">Structure & Semantics</div>
+        <div class="tech-desc">Semantic markup for accessible, well-structured UI</div>
+      </div>
+      <div class="tech-card glass-card">
+        <div class="tech-icon">🎨</div>
+        <div class="tech-name">CSS3</div>
+        <div class="tech-role">Styling & Animations</div>
+        <div class="tech-desc">Modern layouts with Grid, Flexbox & smooth animations</div>
+      </div>
+      <div class="tech-card glass-card">
+        <div class="tech-icon">⚡</div>
+        <div class="tech-name">JavaScript</div>
+        <div class="tech-role">Frontend Logic</div>
+        <div class="tech-desc">Vanilla JS for real-time UI updates and business logic</div>
+      </div>
+      <div class="tech-card glass-card">
+        <div class="tech-icon">⚙️</div>
+        <div class="tech-name">C++</div>
+        <div class="tech-role">Backend Engine</div>
+        <div class="tech-desc">High-performance backend for business rule enforcement</div>
+      </div>
+      <div class="tech-card glass-card">
+        <div class="tech-icon">🗄️</div>
+        <div class="tech-name">SQL Server</div>
+        <div class="tech-role">Database</div>
+        <div class="tech-desc">Relational database for persistent, reliable data storage</div>
+      </div>
+      <div class="tech-card glass-card">
+        <div class="tech-icon">💾</div>
+        <div class="tech-name">LocalStorage</div>
+        <div class="tech-role">Client Storage</div>
+        <div class="tech-desc">Browser-side data persistence for seamless demo experience</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     TEAM SECTION
+════════════════════════════════════════ -->
+<section class="team-section" id="team">
+  <div class="container">
+    <div class="section-intro text-center">
+      <span class="section-eyebrow">The Team</span>
+      <h2>Meet the <span class="gradient-text">Developers</span></h2>
+      <p>Software Engineering students at UET Lahore New Campus</p>
+    </div>
+    <div class="team-grid">
+      <div class="team-card glass-card">
+        <div class="team-avatar">👨‍💻</div>
+        <div class="team-name">Nouman Shahzad</div>
+        <div class="team-roll">SE-66</div>
+        <div class="team-role">Team Lead & Full Stack</div>
+        <div class="team-tags">
+          <span class="badge badge-primary">Frontend</span>
+          <span class="badge badge-info">Backend</span>
+          <span class="badge badge-success">Database</span>
+        </div>
+      </div>
+      <div class="team-card glass-card team-card-lead">
+        <div class="team-lead-badge">Project Lead</div>
+        <div class="team-avatar">👨‍💻</div>
+        <div class="team-name">Muhammad Haseeb</div>
+        <div class="team-roll">SE-84</div>
+        <div class="team-role">Backend & Logic Design</div>
+        <div class="team-tags">
+          <span class="badge badge-warning">C++ Backend</span>
+          <span class="badge badge-info">DB Design</span>
+        </div>
+      </div>
+      <div class="team-card glass-card">
+        <div class="team-avatar">👨‍💻</div>
+        <div class="team-name">Toseef Arshad</div>
+        <div class="team-roll">SE-67</div>
+        <div class="team-role">Frontend & UI/UX</div>
+        <div class="team-tags">
+          <span class="badge badge-primary">UI Design</span>
+          <span class="badge badge-success">Testing</span>
+        </div>
+      </div>
+    </div>
+    <div class="supervisor-card glass-card">
+      <div class="sup-icon">🎓</div>
+      <div class="sup-info">
+        <div class="sup-title">Project Supervisor</div>
+        <div class="sup-name">Dr. Zeeshan Ramzan</div>
+        <div class="sup-dept">Department of Software Engineering — UET Lahore New Campus</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     CREDENTIALS SECTION
+════════════════════════════════════════ -->
+<section class="creds-section">
+  <div class="container">
+    <div class="creds-card glass-card">
+      <div class="section-intro text-center mb-3">
+        <span class="section-eyebrow">Demo Access</span>
+        <h2>Test <span class="gradient-text">Credentials</span></h2>
+        <p>Use any of the below accounts to explore the system</p>
+      </div>
+      <div class="creds-grid">
+        <div class="cred-item" onclick="quickLogin('admin','admin123')">
+          <div class="cred-role">👑 Admin</div>
+          <div class="cred-details">
+            <div><span>Username:</span> <code>admin</code></div>
+            <div><span>Password:</span> <code>admin123</code></div>
+          </div>
+          <button class="btn btn-outline btn-sm">Quick Login</button>
+        </div>
+        <div class="cred-item" onclick="quickLogin('manager','manager123')">
+          <div class="cred-role">📋 Manager</div>
+          <div class="cred-details">
+            <div><span>Username:</span> <code>manager</code></div>
+            <div><span>Password:</span> <code>manager123</code></div>
+          </div>
+          <button class="btn btn-outline btn-sm">Quick Login</button>
+        </div>
+        <div class="cred-item" onclick="quickLogin('staff','staff123')">
+          <div class="cred-role">🏭 Staff</div>
+          <div class="cred-details">
+            <div><span>Username:</span> <code>staff</code></div>
+            <div><span>Password:</span> <code>staff123</code></div>
+          </div>
+          <button class="btn btn-outline btn-sm">Quick Login</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     FOOTER
+════════════════════════════════════════ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo">
+          <span class="logo-icon">📦</span>
+          <div class="logo-text">
+            <span class="logo-name">WMS</span>
+            <span class="logo-sub">Warehouse Management System</span>
+          </div>
+        </a>
+        <p>A Software Engineering project demonstrating real-world warehouse management with modern web technologies.</p>
+      </div>
+      <div class="footer-info">
+        <div class="footer-item"><span>📚</span> SE Project 4</div>
+        <div class="footer-item"><span>🏛️</span> UET Lahore New Campus</div>
+        <div class="footer-item"><span>👨‍🏫</span> Dr. Zeeshan Ramzan</div>
+        <div class="footer-item"><span>📅</span> 2026</div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 WMS — Nouman Shahzad (SE-66) · Muhammad Haseeb (SE-84) · Toseef Arshad (SE-67)</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══════════════════════════════════════
+     LOGIN MODAL
+════════════════════════════════════════ -->
+<div class="modal-overlay" id="loginModal">
+  <div class="modal login-modal">
+    <div class="modal-header">
+      <div class="login-modal-logo">
+        <span class="logo-icon">📦</span>
+        <span class="modal-title">WMS Login</span>
+      </div>
+      <button class="modal-close" onclick="closeLogin()">✕</button>
+    </div>
+    <div class="login-welcome">
+      <p>Enter your credentials to access the system</p>
+    </div>
+    <form id="loginForm" onsubmit="handleLogin(event)">
+      <div class="form-group">
+        <label class="form-label" for="loginUsername">Username</label>
+        <div class="input-icon-wrap">
+          <span class="input-icon">👤</span>
+          <input type="text" id="loginUsername" class="form-control" placeholder="Enter username" required autocomplete="username" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="loginPassword">Password</label>
+        <div class="input-icon-wrap">
+          <span class="input-icon">🔒</span>
+          <input type="password" id="loginPassword" class="form-control" placeholder="Enter password" required autocomplete="current-password" />
+          <button type="button" class="toggle-pw" id="togglePw" onclick="togglePassword()">👁️</button>
+        </div>
+      </div>
+      <div class="login-error hidden" id="loginError">
+        ⚠️ Invalid username or password. Please try again.
+      </div>
+      <button type="submit" class="btn btn-primary btn-full btn-lg" id="loginBtn">
+        <span>🔐</span> <span id="loginBtnText">Sign In</span>
+      </button>
+    </form>
+    <div class="quick-logins">
+      <div class="ql-label">Quick Demo Access:</div>
+      <div class="ql-btns">
+        <button class="ql-btn" onclick="quickLogin('admin','admin123')">👑 Admin</button>
+        <button class="ql-btn" onclick="quickLogin('manager','manager123')">📋 Manager</button>
+        <button class="ql-btn" onclick="quickLogin('staff','staff123')">🏭 Staff</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="auth.js"></script>
+<script src="landing.js"></script>
+</body>
+</html>
